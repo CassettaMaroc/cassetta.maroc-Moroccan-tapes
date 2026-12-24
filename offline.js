@@ -22,6 +22,9 @@
 
   async function storeCatalogue(tapes) {
     if (!Array.isArray(tapes) || !tapes.length) return;
+    if (navigator.storage && navigator.storage.persist) {
+      try { await navigator.storage.persist(); } catch (_) {}
+    }
     const db = await openDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction("catalogue", "readwrite");
