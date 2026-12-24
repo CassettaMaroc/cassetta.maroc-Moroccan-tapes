@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
@@ -20,6 +21,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 ROOT = Path(__file__).resolve().parents[2]
+load_dotenv(ROOT / "server" / ".env")
 DATA_DIR = Path(os.getenv("CM_DATA_DIR", str(ROOT / "server" / "data"))).resolve()
 MEDIA_DIR = DATA_DIR / "media"
 COVERS_DIR = MEDIA_DIR / "covers"
@@ -261,7 +263,7 @@ async def import_csv(file: UploadFile = File(...), replace: bool = False) -> dic
     except UnicodeDecodeError:
         raise HTTPException(status_code=400, detail="CSV must be UTF-8 encoded")
     reader = csv.DictReader(io.StringIO(text))
-    if not reader.fieldnames or not any(name in reader.fieldnames for name in ("REF", "Artist")):
+    if not reader.fieldnames or not {"REF", "Artist"}.issubset(set(reader.fieldnames)):
         raise HTTPException(status_code=400, detail="CSV headers must include REF and Artist")
     imported = 0
     skipped = 0
