@@ -36,6 +36,17 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  if (!sameOrigin && url.hostname === "archive.org" && url.pathname.startsWith("/metadata/")) {
+    event.respondWith(fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(MEDIA_CACHE).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(() => caches.match(request)));
+    return;
+  }
+
   if (!sameOrigin && (request.destination === "image" || request.destination === "audio" || request.destination === "video")) {
     event.respondWith(caches.open(MEDIA_CACHE).then(cache => cache.match(request, {ignoreVary:true})).then(hit => {
       if (hit) return hit;
