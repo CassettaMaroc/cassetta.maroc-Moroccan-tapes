@@ -3053,8 +3053,13 @@ async function loadData() {
   setSyncState(false);
 
   if (!text) {
-    setStatus('err', '❌ Could not load sheet. Is your internet connected? Try clicking Sync again.');
-    document.getElementById('setup-guide').style.display = 'block';
+    if (ALL_TAPES.length) {
+      setStatus('ok', '✓ Offline mode · ' + ALL_TAPES.length + ' saved cassettes available. Connect to sync updates.');
+      document.getElementById('setup-guide').style.display = 'none';
+    } else {
+      setStatus('err', '❌ Could not load sheet. Connect to the internet for the first catalogue download.');
+      document.getElementById('setup-guide').style.display = 'block';
+    }
     return;
   }
 
