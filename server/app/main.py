@@ -262,9 +262,17 @@ async def import_csv(file: UploadFile = File(...), replace: bool = False) -> dic
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise HTTPException(status_code=400, detail="CSV must be UTF-8 encoded")
-    reader = csv.DictReader(io.StringIO(text))
-    if not reader.fieldnames or not {"REF", "Artist"}.issubset(set(reader.fieldnames)):
-        raise HTTPException(status_code=400, detail="CSV headers must include REF and Artist")
+    csv_rows = list(csv.reader(io.StringIO(text)))
+    header_index = next(
+        (index for index, row in enumerate(csv_rows[:8])
+         if {"REF", "Artist"}.issubset({str(cell).strip() for cell in row})),
+        None,
+    )
+    if header_index is None:
+        raise HTTPException(status_code=400, detail="Could not find a CSV header row containing both REF and Artist")
+    reader = csv.DictReader(io.StringIO(text), fieldnames=[str(cell).strip() for cell in csv_rows[header_index]])
+    for _ in range(header_index + 1):
+        next(reader, None)
     imported = 0
     skipped = 0
     with connect() as db:
