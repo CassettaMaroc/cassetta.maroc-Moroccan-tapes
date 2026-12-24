@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Cassetta Maroc Offline",
+  "short_name": "Cassetta Maroc",
+  "description": "Discover and browse Moroccan cassette culture offline.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1f4d35",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

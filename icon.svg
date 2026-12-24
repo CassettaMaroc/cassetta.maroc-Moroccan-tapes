@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#1f4d35"/>
+<rect x="86" y="137" width="340" height="238" rx="28" fill="#f8f5e9"/>
+<rect x="112" y="163" width="288" height="186" rx="18" fill="#202820"/>
+<circle cx="190" cy="256" r="58" fill="#f8f5e9"/>
+<circle cx="322" cy="256" r="58" fill="#f8f5e9"/>
+<circle cx="190" cy="256" r="18" fill="#1f4d35"/>
+<circle cx="322" cy="256" r="18" fill="#1f4d35"/>
+<rect x="226" y="210" width="60" height="92" rx="8" fill="#d8c7a2"/>
+<path d="M226 235h60M226 277h60" stroke="#1f4d35" stroke-width="8"/>
+<text x="256" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#f8f5e9">K7</text>
+</svg>
